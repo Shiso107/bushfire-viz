@@ -1,0 +1,268 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Area burnt per decade, split into bushfire and prescribed (planned) burning. Click a series in the legend to isolate it. Source: Historical Bushfire Boundaries v2.0 (Digital Atlas of Australia).",
+  "title": {
+    "text": "Area burnt by decade",
+    "subtitle": "Bushfire vs planned (prescribed) burning",
+    "anchor": "start",
+    "offset": 12,
+    "fontSize": 21,
+    "fontWeight": 700,
+    "color": "#211c19",
+    "font": "Spectral, Georgia, serif",
+    "subtitleFontSize": 13,
+    "subtitleColor": "#6b625a",
+    "subtitleFont": "Inter, system-ui, sans-serif",
+    "subtitleFontWeight": 500
+  },
+  "width": "container",
+  "height": 460,
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "config": {
+    "font": "Inter, system-ui, sans-serif",
+    "padding": 10,
+    "axis": {
+      "labelFontSize": 13,
+      "titleFontSize": 14,
+      "titleColor": "#211c19",
+      "labelColor": "#211c19",
+      "titleFontWeight": 600,
+      "titlePadding": 8,
+      "domainColor": "#c9c0b3",
+      "tickColor": "#c9c0b3",
+      "gridColor": "#eee8dc"
+    },
+    "legend": {
+      "labelFontSize": 13,
+      "titleFontSize": 14,
+      "titleColor": "#211c19",
+      "labelColor": "#211c19",
+      "titleFontWeight": 600,
+      "symbolSize": 110
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "data/hist_decade_type.csv"
+      },
+      "mark": {
+        "type": "bar"
+      },
+      "encoding": {
+        "x": {
+          "field": "decade",
+          "type": "nominal",
+          "title": null,
+          "axis": {
+            "labelAngle": 0
+          }
+        },
+        "y": {
+          "field": "area_ha",
+          "type": "quantitative",
+          "title": "Area burnt (ha)",
+          "stack": "zero"
+        },
+        "color": {
+          "field": "fire_type",
+          "type": "nominal",
+          "title": "Fire type",
+          "scale": {
+            "domain": [
+              "Bushfire",
+              "Prescribed Burn"
+            ],
+            "range": [
+              "#b34700",
+              "#5b8c5a"
+            ]
+          },
+          "legend": {
+            "orient": "none",
+            "legendX": {
+              "signal": "width - 240"
+            },
+            "legendY": -56,
+            "direction": "horizontal",
+            "title": null,
+            "fillColor": "#ffffff",
+            "strokeColor": "#e4dccf",
+            "padding": 11,
+            "cornerRadius": 8,
+            "labelFontSize": 13,
+            "symbolSize": 140,
+            "symbolStrokeWidth": 0
+          }
+        },
+        "opacity": {
+          "condition": {
+            "param": "fireSel",
+            "value": 1
+          },
+          "value": 0.2
+        },
+        "tooltip": [
+          {
+            "field": "decade",
+            "type": "nominal",
+            "title": "Decade"
+          },
+          {
+            "field": "fire_type",
+            "type": "nominal",
+            "title": "Type"
+          },
+          {
+            "field": "area_ha",
+            "type": "quantitative",
+            "title": "Area (ha)",
+            "format": ","
+          }
+        ]
+      },
+      "params": [
+        {
+          "name": "fireSel",
+          "select": {
+            "type": "point",
+            "fields": [
+              "fire_type"
+            ]
+          },
+          "bind": "legend"
+        }
+      ]
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "decade": "2000s",
+            "area_ha": 14310000,
+            "area_label": 16500000,
+            "label": "Worst decade on record"
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#5a2600",
+        "strokeWidth": 1,
+        "strokeDash": [
+          3,
+          3
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "decade",
+          "type": "nominal"
+        },
+        "y": {
+          "field": "area_ha",
+          "type": "quantitative"
+        },
+        "y2": {
+          "field": "area_label"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "decade": "2000s",
+            "area_label": 16500000,
+            "label": "Worst decade on record"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "font": "Inter, system-ui, sans-serif",
+        "fontStyle": "italic",
+        "fontWeight": 700,
+        "fontSize": 14,
+        "color": "#3d1900",
+        "align": "center",
+        "dy": -8
+      },
+      "encoding": {
+        "x": {
+          "field": "decade",
+          "type": "nominal"
+        },
+        "y": {
+          "field": "area_label",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "data": {"values": [{}]},
+      "mark": {
+        "type": "rect",
+        "fill": "#fff4ea",
+        "stroke": "#e4dccf",
+        "strokeWidth": 1,
+        "cornerRadius": 6
+      },
+      "encoding": {
+        "x": {"value": 6},
+        "x2": {"value": 286},
+        "y": {"value": 14},
+        "y2": {"value": 112}
+      }
+    },
+    {
+      "data": {"values": [{}]},
+      "mark": {
+        "type": "text",
+        "text": "INSIGHT",
+        "font": "Inter, system-ui, sans-serif",
+        "fontWeight": 700,
+        "fontSize": 12,
+        "color": "#b34700",
+        "align": "left",
+        "baseline": "top"
+      },
+      "encoding": {
+        "x": {"value": 22},
+        "y": {"value": 28}
+      }
+    },
+    {
+      "data": {"values": [{}]},
+      "mark": {
+        "type": "text",
+        "text": [
+          "The 2000s burnt more bushfire area",
+          "than any other decade — driven by",
+          "the 2003 and 2006 alpine fires."
+        ],
+        "font": "Inter, system-ui, sans-serif",
+        "fontSize": 13,
+        "fontWeight": 500,
+        "lineHeight": 17,
+        "color": "#211c19",
+        "align": "left",
+        "baseline": "top"
+      },
+      "encoding": {
+        "x": {"value": 22},
+        "y": {"value": 50}
+      }
+    }
+  ]
+}

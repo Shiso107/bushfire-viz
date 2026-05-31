@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victorian Bushfires</title>
+    <meta name="author" content="Ryan Seng">
+
+    <link rel="stylesheet" href="https://unpkg.com/purecss@2.0.6/build/pure-min.css">
+    <link rel="stylesheet" href="https://unpkg.com/purecss@2.0.6/build/grids-responsive-min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Spectral:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap">
+    <link rel="stylesheet" href="css/layout.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/vega@5.30.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.21.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.26.0"></script>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="content">
+            <p class="eyebrow">FIT2179 Data Visualisation 2</p>
+            <h1>Victorian Bushfires</h1>
+            <p class="lede">A century of fire &mdash; and the schools in its path.</p>
+            <p class="intro">
+                Each summer, thousands of Victorian children sit in classrooms inside the
+                state's highest bushfire-risk zones. This page joins two public datasets &mdash;
+                the <strong>Bushfire At-Risk Register</strong> of education facilities, and a
+                national archive of <strong>historical fire boundaries</strong> &mdash; to
+                answer two questions for parents, teachers and anyone living in the bush
+                interface: <em>where is the risk concentrated today,</em> and <em>what kind of
+                fire seasons should Victoria expect?</em>
+            </p>
+            <p class="byline">Ryan Seng &middot; 31 May 2026</p>
+        </div>
+    </header>
+
+    <main class="content">
+
+        <section>
+            <p class="eyebrow">Part 1</p>
+            <h2>Where the risk lives</h2>
+            <p>
+                The Bushfire At-Risk Register is Victoria's roll-call of schools,
+                kindergartens and early-learning centres that sit in bushfire-prone country.
+                Being listed means a site is close enough to forest or grassland that the
+                Department of Education can direct it to close on the most dangerous fire days.
+                The 2025&ndash;26 edition lists <strong>896 facilities</strong>, scattered across
+                61 of the state's 79 local government areas &mdash; and the first thing the data
+                shows is that this burden is anything but evenly spread.
+            </p>
+
+            <div class="pure-g">
+                <div class="pure-u-1">
+                    <div class="chart-card map-card">
+                        <aside class="insight insight-corner"><strong>Insight</strong> Risk concentrates sharply in
+                        Melbourne's forested eastern fringe. Yarra Ranges &mdash; the deepest red shire &mdash;
+                        alone holds more than 17% of every at-risk facility in the state.</aside>
+                        <svg class="map-pointer" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                            <defs>
+                                <marker id="map-arrowhead" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto">
+                                    <polygon points="0 0, 4 2, 0 4" fill="#b34700"></polygon>
+                                </marker>
+                            </defs>
+                            <path d="M 705 205 C 670 270, 620 360, 580 440"
+                                  stroke="#b34700" stroke-width="2" fill="none"
+                                  stroke-dasharray="6 4" stroke-linecap="round"
+                                  marker-end="url(#map-arrowhead)"></path>
+                        </svg>
+                        <div id="map"></div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="callout">
+                For thousands of Victorian children, the bushfire risk map isn't a statistic &mdash;
+                it's the tree line at the far edge of the school playground.
+            </p>
+
+            <p>
+                The Bureau of Meteorology divides Victoria into nine <em>fire weather districts</em>
+                &mdash; the regions used to issue Code Red and other warnings. Just one of them,
+                the <strong>Central</strong> district wrapping around Melbourne's forested fringe,
+                accounts for more than half of the register on its own. Among individual councils,
+                Yarra Ranges carries more than twice the at-risk count of any other shire.
+            </p>
+
+            <div class="reveal">
+                <button class="reveal-btn" type="button" aria-expanded="false"
+                        aria-controls="districts-fig"
+                        data-show="&#9654;&ensp;Show the nine fire weather districts"
+                        data-hide="&#9660;&ensp;Hide the fire weather districts map">&#9654;&ensp;Show the nine fire weather districts</button>
+                <figure id="districts-fig" class="reveal-panel" hidden>
+                    <img src="data/district-map.jpg"
+                         alt="Map of Victoria divided into its nine fire weather districts: Mallee, Wimmera, South West, Northern Country, North Central, Central, North East, West &amp; South Gippsland and East Gippsland.">
+                    <figcaption>
+                        Victoria's nine fire weather districts. Source: Country Fire Authority (CFA),
+                        <a href="https://www.cfa.vic.gov.au/warnings-restrictions/find-your-fire-weather-district">Find your fire weather district</a>.
+                    </figcaption>
+                </figure>
+            </div>
+
+            <div class="pure-g equal-pair">
+                <div class="pure-u-1 pure-u-md-1-2">
+                    <div class="chart-card">
+                        <div id="ch-district"></div>
+                        <p class="insight"><strong>Insight</strong> The Central district carries 473
+                        facilities &mdash; more than the other eight districts combined, and over four times
+                        the next-largest, Northern Country (106). Risk falls away sharply beyond Melbourne's
+                        forested fringe.</p>
+                    </div>
+                </div>
+                <div class="pure-u-1 pure-u-md-1-2">
+                    <div class="chart-card">
+                        <div id="ch-toplga"></div>
+                        <p class="insight"><strong>Insight</strong> Yarra Ranges holds more than twice the
+                        count of any other shire. The top three (Yarra Ranges, Greater Bendigo, Nillumbik) hold
+                        nearly a third of the entire register.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <p class="eyebrow">Part 2</p>
+            <h2>How the risk varies</h2>
+            <p>
+                Not every facility on the register faces the same level of danger. Each one is
+                graded from <strong>Category 1</strong> &mdash; the highest tier, where facilities
+                must close pre-emptively on Code Red days &mdash; through Category 3, where
+                exposure exists but is less acute (a handful sit in an unrated Category 0). The
+                mix changes sharply from one district to the next.
+            </p>
+
+            <div class="pure-g equal-pair">
+                <div class="pure-u-1 pure-u-md-1-2">
+                    <div class="chart-card">
+                        <div id="ch-category"></div>
+                        <p class="insight"><strong>Insight</strong> The register has a steep shape:
+                        <strong>747 facilities</strong> (83%) sit in lower-risk Category&nbsp;3, 120 in
+                        Category&nbsp;2, and just 24 in the most severe Category&nbsp;1 &mdash; the tier
+                        that must close pre-emptively on Code Red days. Five further sites fall outside
+                        the scale in Category&nbsp;0.</p>
+                    </div>
+                </div>
+                <div class="pure-u-1 pure-u-md-1-2">
+                    <div class="chart-card">
+                        <div id="ch-distcat"></div>
+                        <p class="insight"><strong>Insight</strong> The labelled numbers are Category 3 &mdash;
+                        the lower-risk tier that makes up the bulk of every district, peaking at 380 in Central.
+                        The highest-risk Category 1 sites are far rarer and cluster in Central (13), with only a
+                        handful across South West, North East and West &amp; South Gippsland.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pure-g intro-cols">
+                <div class="pure-u-1 pure-u-md-1-2">
+                    <p class="subhead">Who runs them</p>
+                    <p>
+                        Risk also cuts across who runs each school. The register spans five education
+                        sectors, but two carry almost all of it: <strong>early-childhood services</strong>
+                        (474&nbsp;facilities) and <strong>government schools</strong> (331) together hold
+                        roughly nine in every ten at-risk sites.
+                    </p>
+                </div>
+                <div class="pure-u-1 pure-u-md-1-2">
+                    <p class="subhead">The same mix everywhere</p>
+                    <p>
+                        What stays constant is the shape of each bar. Whichever sector you look at, the
+                        lower-risk Category&nbsp;3 tier dominates and the most severe Category&nbsp;1 sites
+                        remain a thin sliver.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pure-g">
+                <div class="pure-u-1">
+                    <div class="chart-card">
+                        <div id="ch-seccat"></div>
+                        <p class="insight"><strong>Insight</strong> Early-childhood services (474) and
+                        government schools (331) hold about nine of every ten at-risk facilities. Yet the
+                        risk-tier mix barely shifts between sectors: Category&nbsp;3 dominates every one, and
+                        the highest-risk Category&nbsp;1 stays a thin sliver throughout.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <p class="eyebrow">Part 3</p>
+            <h2>A century of fire</h2>
+            <p>
+                Knowing where today's schools sit on the map is only half the story. The
+                <strong>Historical Bushfire Boundaries</strong> dataset records the outline of
+                every officially mapped fire in Victoria since 1903 &mdash; more than 77,000
+                entries: 9,130 wild bushfires, and tens of thousands of planned
+                <em>prescribed burns</em> lit by land managers to reduce fuel. Plotted year by
+                year, the bushfire record is dominated by a small number of catastrophic seasons.
+            </p>
+
+            <div class="pure-g">
+                <div class="pure-u-1">
+                    <div class="chart-card">
+                        <div id="ch-year"></div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="callout">
+                Most years barely lift off the axis &mdash; then a single summer leaps off the top
+                of the chart. The 2003 alpine fires alone burnt more than the entire decade before them.
+            </p>
+
+            <p>
+                Average the footprints across whole decades and a second pattern emerges. The raw
+                scale of the 2000s stands apart &mdash; but so does a quieter shift: <em>prescribed
+                burning</em>, the fuel-reduction fires that land managers light on purpose, has grown
+                decade on decade into the most common type of fire in Victoria by a wide margin.
+            </p>
+
+            <div class="pure-g">
+                <div class="pure-u-1">
+                    <div class="chart-card">
+                        <div id="ch-decade"></div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="bridge">
+                Totals tell us <em>how much</em> burns &mdash; but not <em>when</em>. By month, two
+                very different fire calendars emerge: one nature's, one ours.
+            </p>
+
+            <div class="pure-g">
+                <div class="pure-u-1">
+                    <div class="chart-card">
+                        <div id="ch-month"></div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="bridge">
+                Is that January peak new, or a permanent fixture of the Victorian summer?
+                Stack the decades and see.
+            </p>
+
+            <div class="pure-g">
+                <div class="pure-u-1">
+                    <div class="chart-card">
+                        <div id="ch-decmonth"></div>
+                        <p class="insight"><strong>Insight</strong> The summer fire window &mdash; December
+                        through February &mdash; has been remarkably consistent for more than a century. What has
+                        changed is its intensity from one decade to the next.</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="callout">
+                The calendar of danger is the one thing a century of fires agrees on. <em>When</em> the
+                next dangerous summer comes is predictable; <em>how bad</em> it will be is not.
+            </p>
+        </section>
+
+        <section>
+            <p class="eyebrow">Part 4</p>
+            <h2>The shape of individual fires</h2>
+            <p>
+                Finally, the <em>size</em> of a fire matters as much as its season. Most bushfires
+                are small &mdash; small enough to contain. What makes Victoria's record so
+                dangerous is the long tail: every few decades a single fire grows large enough to
+                reshape the state's geography. The 1939 Black Friday fires remain the largest
+                single footprint on record, at roughly 2.4 million hectares.
+            </p>
+
+            <div class="pure-g equal-pair">
+                <div class="pure-u-1 pure-u-md-1-2">
+                    <div class="chart-card">
+                        <div id="ch-size"></div>
+                        <p class="insight"><strong>Insight</strong> Most fires are small &mdash; the single
+                        most common size is just 1&ndash;10 hectares, and roughly seven in ten stay under 100
+                        hectares. But the long tail is what makes seasons like 2009 catastrophic: only 53
+                        recorded fires have ever reached 100,000 ha.</p>
+                    </div>
+                </div>
+                <div class="pure-u-1 pure-u-md-1-2">
+                    <div class="chart-card">
+                        <div id="ch-topfires"></div>
+                        <p class="insight"><strong>Insight</strong> Black Friday 1939 remains the largest
+                        single recorded footprint at <strong>2.4 million hectares</strong> &mdash; almost
+                        twice the 2003 alpine event. The 2019&ndash;20 Black Summer is responsible for four
+                        of the 13 largest fires on record (Snowy Complex, Upper Murray&ndash;Walwa, Dunns
+                        Road and Tambo Complex), more than any other single season.</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="callout">
+                Read together, the two datasets give a stark answer: the map shows where today's
+                children sit, and the history shows the kind of summer that can arrive at any time.
+            </p>
+        </section>
+
+        <footer>
+            <div class="meta-card">
+                <h2>Sources &amp; credits</h2>
+
+                <ul>
+                    <li>
+                        <strong>Bushfire At-Risk Register (BARR) 2025&ndash;26</strong>, Victorian
+                        Department of Education &mdash;
+                        <a href="https://discover.data.vic.gov.au/dataset/de-2025-2026-bushfire-at-risk-register-february-2026">data.vic.gov.au</a>.
+                    </li>
+                    <li>
+                        <strong>Historical Bushfire Boundaries v2.0</strong>, Digital Atlas of
+                        Australia (Geoscience Australia) &mdash;
+                        <a href="https://digital.atlas.gov.au/datasets/digitalatlas::historical-bushfire-boundaries-version-2-0">digital.atlas.gov.au</a>.
+                    </li>
+                    <li>
+                        <strong>Australian Bureau of Statistics &mdash; Local Government Areas
+                        (ASGS 2011)</strong>, filtered to Victoria and simplified for fast loading &mdash;
+                        <a href="https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs-edition-3/jul2021-jun2026/access-and-downloads/digital-boundary-files">abs.gov.au</a>.
+                    </li>
+                    <li>
+                        <strong>Fire weather districts map</strong>, Country Fire Authority (CFA) &mdash;
+                        <a href="https://www.cfa.vic.gov.au/warnings-restrictions/find-your-fire-weather-district">cfa.vic.gov.au</a>
+                        (reference image, shown via the toggle in Part&nbsp;1).
+                    </li>
+                </ul>
+
+                <p class="author-line"><strong>Ryan Seng</strong> &middot; 36145327 &middot;
+                Published 31 May 2026 &middot; Built with Vega-Lite &amp; Pure.css.</p>
+
+                <p class="ack">
+                    Generative AI was used to help build the page, edit css + js files,
+                    and aggregate the source spreadsheets into the small summary tables in
+                    <code>/data</code>. All of the data is unmodified and original.
+                </p>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="js/vega_lite_vis.js"></script>
+</body>
+</html>
